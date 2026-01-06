@@ -12,6 +12,10 @@ Releases/
 # Rider
 .idea/
 
+# Claude/Serena
+.claude/
+.serena/
+
 # VS Code
 .vscode/
 
