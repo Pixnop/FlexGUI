@@ -1,0 +1,26 @@
+# Build outputs
+bin/
+obj/
+Releases/
+
+# IDE
+.vs/
+*.user
+*.suo
+*.userprefs
+
+# Rider
+.idea/
+
+# VS Code
+.vscode/
+
+# Dependencies
+packages/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Mod output
+*.zip

@@ -1,0 +1,45 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <OutputPath>bin/</OutputPath>
+    <LangVersion>latest</LangVersion>
+
+    <!-- Chemins Vintage Story -->
+    <VintageStoryPath>C:\Users\Fieve\AppData\Roaming\Vintagestory</VintageStoryPath>
+    <VintageStoryDataPath>C:\Users\Fieve\AppData\Roaming\VintagestoryData</VintageStoryDataPath>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="VintagestoryAPI">
+      <HintPath>$(VintageStoryPath)\VintagestoryAPI.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="VintagestoryLib">
+      <HintPath>$(VintageStoryPath)\VintagestoryLib.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="cairo-sharp">
+      <HintPath>$(VintageStoryPath)\Lib\cairo-sharp.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+    <Reference Include="Newtonsoft.Json">
+      <HintPath>$(VintageStoryPath)\Lib\Newtonsoft.Json.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+
+  <!-- Copy output to mods folder for testing -->
+  <Target Name="CopyToMods" AfterTargets="Build" Condition="'$(Configuration)' == 'Debug'">
+    <PropertyGroup>
+      <ModsFolder>$(VintageStoryDataPath)\Mods\FlexGUI</ModsFolder>
+    </PropertyGroup>
+    <MakeDir Directories="$(ModsFolder)" />
+    <Copy SourceFiles="$(OutputPath)FlexGUI.dll" DestinationFolder="$(ModsFolder)" />
+    <Copy SourceFiles="resources\modinfo.json" DestinationFolder="$(ModsFolder)" />
+  </Target>
+
+</Project>
